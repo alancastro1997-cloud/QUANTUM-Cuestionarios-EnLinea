@@ -146,8 +146,10 @@ var FIELDS = [
   {id:"farmacoTolerancia", type:"textarea", label:"¿Cómo te ha sentado?", placeholder:"Tolerancia, efectos, dudas para platicar en consulta...",
     showIf:function(a){return a.enFarmacologia==="Sí";}},
   {type:"divider"},
-  {type:"note", text:"AVISO DE PRIVACIDAD (resumen): tus datos, incluidos datos de salud, se usan únicamente para tu atención clínica en Quantum Fitness & Health. Parte del proceso interno se apoya en un sistema de inteligencia artificial (Anthropic/Claude), siempre bajo revisión y aprobación del Dr. Castro. Conservamos tu expediente un mínimo de 5 años (NOM-004-SSA3-2012). Puedes ejercer tus derechos ARCO contactando directamente al consultorio."},
-  {id:"aviso_privacidad_aceptado", type:"confirm", required:true, label:"He leído y acepto el Aviso de Privacidad de Quantum Fitness & Health para el tratamiento de mis datos personales, incluidos datos de salud."}
+  {type:"note", text:"AVISO DE PRIVACIDAD SIMPLIFICADO. Responsable: Alan Francisco Castro Villalonga (QUANTUM Fitness & Health), Cabo Cañaveral 4073, col. Rincón de la Primavera, Guadalupe, N. L., C.P. 64174; correo alancastro1997@gmail.com. Datos que tratamos: de identificación y contacto, y datos sensibles de salud (historia clínica, hábitos, medicamentos, objetivos y progreso). Finalidades necesarias: integrar tu expediente clínico, valorarte, elaborar y dar seguimiento a tu plan personalizado y coordinar tus citas. Para redactar el borrador de tu plan usamos un sistema de inteligencia artificial (Anthropic, servidores en EE. UU.); todo borrador lo revisa y aprueba el médico antes de entregártelo. Finalidades opcionales: enviarte información, promociones y encuestas de calidad; puedes negarte dejando sin marcar la casilla opcional o escribiendo al correo anterior. Si eres menor de 18 años, este formulario debe llenarlo y firmarlo tu madre, padre o tutor legal. El Aviso de Privacidad Integral, con tus derechos ARCO y cómo ejercerlos, está en el enlace de abajo.", link:"https://alancastro1997-cloud.github.io/QUANTUM-Cuestionarios-EnLinea/privacidad.html"},
+  {id:"firma_nombre", type:"text", label:"Nombre completo (firma electrónica)", placeholder:"Nombre y apellidos", required:true},
+  {id:"aviso_privacidad_aceptado", type:"confirm", required:true, label:"He leído el Aviso de Privacidad y doy mi consentimiento expreso para el tratamiento de mis datos personales, incluidos mis datos sensibles de salud, para las finalidades necesarias para mi atención."},
+  {id:"finalidades_secundarias_aceptadas", type:"confirm", label:"(Opcional) Acepto que QUANTUM use mis datos de contacto para enviarme información, promociones y encuestas de calidad."}
 ];
 
 function esc(str){
@@ -244,7 +246,7 @@ function goToDashboard(){
 /* ---------- render helpers ---------- */
 function renderField(f){
   if (f.type==="divider") return '<div class="divider"></div>';
-  if (f.type==="note") return '<p class="note-text">'+esc(f.text)+'</p>';
+  if (f.type==="note") return '<p class="note-text">'+esc(f.text)+'</p>'+(f.link?'<p class="note-text"><a href="'+f.link+'" target="_blank" rel="noopener">Leer el Aviso de Privacidad Integral</a></p>':'');
   if (f.showIf && !f.showIf(state.answers)) return "";
   var val = state.answers[f.id];
   var hint = f.hint ? '<span class="q-hint">'+esc(f.hint)+'</span>' : "";
@@ -404,7 +406,7 @@ window.SQ = {
       return f.required && (f.showIf ? f.showIf(state.answers) : true) && !state.answers[f.id];
     });
     if (faltanRequeridos){
-      alert("Para poder enviar necesitamos que aceptes el Aviso de Privacidad.");
+      alert("Para poder enviar necesitamos tu teléfono, tu nombre completo como firma y que aceptes el Aviso de Privacidad.");
       return;
     }
     state.submitting = true; state.submitError=false; render();

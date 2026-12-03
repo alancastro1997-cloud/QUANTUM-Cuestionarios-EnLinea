@@ -330,11 +330,13 @@ var SECTIONS = [
     ]},
 
   { id:"consentimiento", eyebrow:"Último paso", title:"Aviso de privacidad y consentimiento",
-    note:"AVISO DE PRIVACIDAD (resumen): Dr. Alan Castro / Quantum Fitness & Health es responsable de los datos personales del paciente, incluidos datos sensibles de salud, usados única y exclusivamente para su historia clínica, diagnóstico y plan de tratamiento. La información es procesada de forma asistida por un sistema de inteligencia artificial (Anthropic/Claude) como apoyo técnico — todo borrador generado es revisado y aprobado por el Dr. Castro antes de compartirse. El expediente se conserva un mínimo de 5 años (NOM-004-SSA3-2012). El paciente puede ejercer sus derechos ARCO contactando directamente al consultorio.",
+    note:"AVISO DE PRIVACIDAD SIMPLIFICADO (infórmelo al paciente antes de capturar). Responsable: Alan Francisco Castro Villalonga (QUANTUM Fitness & Health), Cabo Cañaveral 4073, col. Rincón de la Primavera, Guadalupe, N. L., C.P. 64174; correo alancastro1997@gmail.com. Datos: de identificación y contacto, y datos sensibles de salud. Finalidades necesarias: expediente clínico, valoración, plan personalizado y su seguimiento, y coordinación de citas. El borrador del plan se redacta con apoyo de un sistema de inteligencia artificial (Anthropic, servidores en EE. UU.) y el médico lo revisa y aprueba antes de entregarlo. Finalidades opcionales: información, promociones y encuestas de calidad (el paciente puede negarse). Si el paciente es menor de 18 años, el consentimiento lo otorga su madre, padre o tutor legal. El Aviso de Privacidad Integral y los derechos ARCO están en el enlace de abajo.",
+    privLink:"https://alancastro1997-cloud.github.io/QUANTUM-Cuestionarios-EnLinea/privacidad.html",
     fields:[
       {id:"medico_responsable", type:"text", label:"Nombre de quien levanta este seguimiento", required:true},
       {id:"aviso_privacidad_aceptado", type:"confirm", required:true,
-        label:"El paciente (o su representante legal) fue informado del Aviso de Privacidad arriba y otorga su consentimiento para el tratamiento de sus datos personales, incluidos datos de salud."},
+        label:"El paciente (o su madre, padre o tutor legal, si es menor) fue informado del Aviso de Privacidad y otorga su consentimiento expreso para el tratamiento de sus datos personales, incluidos sus datos sensibles de salud."},
+      {id:"finalidades_secundarias_aceptadas", type:"confirm", label:"(Opcional) El paciente acepta que QUANTUM use sus datos de contacto para enviarle información, promociones y encuestas de calidad."},
       {id:"consentimiento_procedimientos_confirm", type:"confirm",
         label:"El paciente fue informado de riesgos, beneficios y alternativas de los procedimientos marcados en la Sección 4. El consentimiento informado específico por escrito se generará/imprimirá aparte para firma física antes de realizar el procedimiento.",
         showIf:function(a){return (a.procedimientos_planeados||[]).some(function(v){return v!=="Ninguno por ahora";});}},
@@ -572,6 +574,7 @@ function renderForm(){
   out += '<p class="eyebrow">'+esc(section.eyebrow)+'</p>';
   out += '<h2 class="step-title">'+esc(section.title)+'</h2>';
   if (section.note) out += '<p class="step-note">'+esc(section.note)+'</p>';
+  if (section.privLink) out += '<p class="step-note"><a href="'+section.privLink+'" target="_blank" rel="noopener">Leer el Aviso de Privacidad Integral</a></p>';
   out += fieldsHtml;
   out += '<div class="nav-row">';
   out += isFirst ? '<button class="btn btn-ghost" onclick="SGP.backToLanding()">← Inicio</button>' : '<button class="btn btn-ghost" onclick="SGP.prevStep()">← Atrás</button>';

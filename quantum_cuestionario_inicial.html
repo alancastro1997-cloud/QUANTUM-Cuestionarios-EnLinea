@@ -380,10 +380,12 @@ var SECTIONS = [
         hint:"Cualquier detalle adicional, pregunta específica o preocupación"}
     ]},
   { id:"firma", eyebrow:"Último paso", title:"Confirmación",
-    note:"AVISO DE PRIVACIDAD (resumen): Dr. Alan Castro / Quantum Fitness & Health es responsable de tus datos personales, incluidos datos sensibles de salud. Se usan única y exclusivamente para tu historia clínica, diagnóstico y plan de tratamiento. Como parte del proceso, tu información es procesada de forma asistida por un sistema de inteligencia artificial (Anthropic/Claude) como apoyo técnico — todo borrador generado es revisado y aprobado por el Dr. Castro antes de compartirse contigo, y tus datos nunca se comparten con terceros para fines distintos a tu atención médica. Tu expediente se conserva un mínimo de 5 años (NOM-004-SSA3-2012). Puedes ejercer tus derechos ARCO (Acceso, Rectificación, Cancelación, Oposición) contactando directamente al consultorio.",
+    note:"AVISO DE PRIVACIDAD SIMPLIFICADO. Responsable: Alan Francisco Castro Villalonga (QUANTUM Fitness & Health), Cabo Cañaveral 4073, col. Rincón de la Primavera, Guadalupe, N. L., C.P. 64174; correo alancastro1997@gmail.com. Datos que tratamos: de identificación y contacto, y datos sensibles de salud (historia clínica, hábitos, medicamentos, objetivos y progreso). Finalidades necesarias: integrar tu expediente clínico, valorarte, elaborar y dar seguimiento a tu plan personalizado y coordinar tus citas. Para redactar el borrador de tu plan usamos un sistema de inteligencia artificial (Anthropic, servidores en EE. UU.); todo borrador lo revisa y aprueba el médico antes de entregártelo. Finalidades opcionales: enviarte información, promociones y encuestas de calidad; puedes negarte dejando sin marcar la casilla opcional o escribiendo al correo anterior. Si eres menor de 18 años, este formulario debe llenarlo y firmarlo tu madre, padre o tutor legal. El Aviso de Privacidad Integral, con tus derechos ARCO y cómo ejercerlos, está en el enlace de abajo.",
+    privLink:"https://alancastro1997-cloud.github.io/QUANTUM-Cuestionarios-EnLinea/privacidad.html",
     fields:[
-      {id:"firma_nombre", type:"text", label:"Nombre completo (firma digital)", required:true},
-      {id:"aviso_privacidad_aceptado", type:"confirm", label:"He leído y acepto el Aviso de Privacidad de Quantum Fitness & Health para el tratamiento de mis datos personales, incluidos datos de salud.", required:true},
+      {id:"firma_nombre", type:"text", label:"Nombre completo (firma electrónica)", required:true},
+      {id:"aviso_privacidad_aceptado", type:"confirm", label:"He leído el Aviso de Privacidad y doy mi consentimiento expreso para el tratamiento de mis datos personales, incluidos mis datos sensibles de salud, para las finalidades necesarias para mi atención.", required:true},
+      {id:"finalidades_secundarias_aceptadas", type:"confirm", label:"(Opcional) Acepto que QUANTUM use mis datos de contacto para enviarme información, promociones y encuestas de calidad."},
       {id:"firma_confirma", type:"confirm", label:"Confirmo que la información proporcionada es verídica y completa, y entiendo que será usada para el diseño de mi plan clínico.", required:true}
     ]}
 ];
@@ -676,6 +678,7 @@ function renderForm(){
   out += '<p class="eyebrow">'+esc(section.eyebrow)+'</p>';
   out += '<h2 class="step-title">'+esc(section.title)+'</h2>';
   if (section.note) out += '<p class="step-note">'+esc(section.note)+'</p>';
+  if (section.privLink) out += '<p class="step-note"><a href="'+section.privLink+'" target="_blank" rel="noopener">Leer el Aviso de Privacidad Integral</a></p>';
   out += fieldsHtml;
   out += '<div class="nav-row">';
   out += isFirst ? '<span></span>' : '<button class="btn btn-ghost" onclick="QFH.prevStep()">← Atrás</button>';
