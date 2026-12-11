@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario inicial · QUANTUM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -187,6 +193,40 @@
   }
 </style>
 
+<style>
+  /* Ajustes para celular. Solo aplican en pantallas angostas. */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{margin:0;}
+  @media (max-width:600px){
+    #qfh-root{padding:14px 8px 40px;}
+    #qfh-root input[type=text], #qfh-root input[type=date], #qfh-root input[type=number], #qfh-root textarea, #qfh-root select{
+      font-size:16px;min-height:44px;max-width:100%;}
+    #qfh-root input[type=date]{width:100%;-webkit-appearance:none;appearance:none;background-color:#fff;
+      border:1px solid #D9D6D3;border-radius:10px;padding:10px 12px;font-family:inherit;}
+    #qfh-root input[type=checkbox]{width:22px;height:22px;flex-shrink:0;}
+    #qfh-root input[type=range]{min-width:0;height:32px;}
+    #qfh-root .card{padding:20px 14px;}
+    #qfh-root h2.step-title{font-size:20px;}
+    #qfh-root .btn, #qfh-root .add-row-btn, #qfh-root .preset-btn, #qfh-root .chip{min-height:42px;}
+    #qfh-root .chip{display:inline-flex;align-items:center;justify-content:center;}
+    #qfh-root .nav-row{flex-wrap:wrap;}
+    #qfh-root .orbit-node{width:7px;height:7px;}
+    #qfh-root .orbit-node.current{width:10px;height:10px;}
+    #qfh-root .orbit-line{min-width:2px;}
+    #qfh-root table.med-table, #qfh-root table.med-table tbody, #qfh-root table.med-table tr, #qfh-root table.med-table td{display:block;width:100%;}
+    #qfh-root table.med-table thead{display:none;}
+    #qfh-root table.med-table tr{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;}
+    #qfh-root table.med-table td{padding:4px 0;}
+    #qfh-root table.med-table td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--ink-soft);margin-bottom:3px;}
+    #qfh-root table.med-table input{font-size:16px;}
+    #qfh-root table.med-table td:last-child{text-align:right;}
+    #qfh-root table.med-table .row-remove{min-height:40px;min-width:44px;font-size:18px;}
+    #qfh-root .scale-row{gap:3px;}
+    #qfh-root .scale-btn{padding:11px 0;min-width:0;}
+  }
+</style>
+</head>
+<body>
 <div id="qfh-root"><div class="wrap" id="qfh-app">Cargando…</div></div>
 
 <script>
@@ -600,7 +640,7 @@ function renderField(f){
     var head = '<tr>'+f.columns.map(function(c){return '<th>'+esc(c[1])+'</th>';}).join("")+'<th></th></tr>';
     var body = rows.map(function(row, idx){
       return '<tr>'+f.columns.map(function(c){
-        return '<td><input type="text" value="'+esc(row[c[0]]||"")+'" oninput="QFH.onTableInput(\''+f.id+'\','+idx+',\''+c[0]+'\',this.value)"></td>';
+        return '<td data-label="'+esc(c[1])+'"><input type="text" value="'+esc(row[c[0]]||"")+'" oninput="QFH.onTableInput(\''+f.id+'\','+idx+',\''+c[0]+'\',this.value)"></td>';
       }).join("")+'<td><button type="button" class="row-remove" onclick="QFH.onTableRemove(\''+f.id+'\','+idx+')">✕</button></td></tr>';
     }).join("");
     return '<div class="field"><label class="q">'+esc(f.label)+reqMark+'</label>'+
@@ -874,3 +914,5 @@ init();
 
 })();
 </script>
+</body>
+</html>

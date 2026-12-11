@@ -1,3 +1,9 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seguimiento en línea · QUANTUM</title>
 <style>
   #sqo-root{
     --qr:#C8102E; --qrl:rgba(200,16,46,0.055);
@@ -100,6 +106,32 @@
   @media (prefers-reduced-motion: reduce){ #sqo-root *{transition:none !important;} }
 </style>
 
+<style>
+  /* Ajustes para celular. Solo aplican en pantallas angostas. */
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  body{margin:0;}
+  @media (max-width:600px){
+    #sqo-root{padding:14px 8px 40px;}
+    #sqo-root input[type=text], #sqo-root input[type=date], #sqo-root input[type=number], #sqo-root textarea, #sqo-root select{
+      font-size:16px;min-height:44px;max-width:100%;}
+    #sqo-root input[type=date]{width:100%;-webkit-appearance:none;appearance:none;background-color:#fff;
+      border:1px solid #D9D6D3;border-radius:10px;padding:10px 12px;font-family:inherit;}
+    #sqo-root input[type=checkbox]{width:22px;height:22px;flex-shrink:0;}
+    #sqo-root input[type=range]{min-width:0;height:32px;}
+    #sqo-root .shell{border-radius:10px;}
+    #sqo-root .header{padding:1rem 1rem .6rem;}
+    #sqo-root .body{padding:1rem 1rem .25rem;}
+    #sqo-root .pad{padding:1rem;}
+    #sqo-root .q-label{font-size:15px;}
+    #sqo-root .subtitle, #sqo-root .confirm-box label, #sqo-root .note-text{font-size:14px;}
+    #sqo-root .btn-primary, #sqo-root .btn-secondary{height:auto;min-height:48px;padding:10px 12px;}
+    #sqo-root .opt-row-btn, #sqo-root .opt-list-btn{min-height:44px;}
+    #sqo-root .opt-pill{flex:1 1 auto;white-space:normal;overflow:visible;text-align:center;min-height:42px;max-width:100%;}
+    #sqo-root .scale-btn{height:42px;min-width:0;padding:0;}
+  }
+</style>
+</head>
+<body>
 <div id="sqo-root"><div id="sqo-app">Cargando…</div></div>
 
 <script>
@@ -503,3 +535,5 @@ init();
 
 })();
 </script>
+</body>
+</html>
