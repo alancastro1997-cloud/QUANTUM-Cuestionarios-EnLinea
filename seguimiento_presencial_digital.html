@@ -266,6 +266,9 @@ var SECTIONS = [
     ]},
 
   { id:"reevaluacion", eyebrow:"Sección 1", title:"Reevaluación general", fields:[
+      {id:"ta_sistolica", type:"number", label:"TA sistólica", hint:"mmHg"},
+      {id:"ta_diastolica", type:"number", label:"TA diastólica", hint:"mmHg"},
+      {id:"fc", type:"number", label:"Frecuencia cardiaca", hint:"lpm"},
       {id:"peso_actual", type:"number", label:"Peso actual", hint:"kg"},
       {id:"cambios_antropometricos", type:"textarea", label:"Cambios antropométricos relevantes",
         hint:"Circunferencias, % grasa, InBody, etc. — si no se midió hoy, déjalo en blanco"},
@@ -275,6 +278,7 @@ var SECTIONS = [
         options:["Excelente","Buena, con ajustes","Irregular","Baja"]},
       {id:"adherencia_suplementacion", type:"radio", label:"Adherencia a la suplementación",
         options:["Excelente","Buena, con ajustes","Irregular","Baja"]},
+      {id:"embarazo_actual", type:"radio", label:"¿Hay embarazo actualmente?", required:true, options:["No","Sí","No estoy segura"], showIf:function(a){return a.sexo==="Femenino";}},
       {id:"cambios_salud", type:"textarea", label:"¿Hubo cambios en salud, medicamentos o lesiones desde la última consulta?"},
       {id:"en_farmacologia", type:"radio", label:"¿Sigue actualmente algún protocolo farmacológico indicado por el Dr. Castro?", options:["Sí","No"]},
       {id:"farmaco_tolerancia", type:"textarea", label:"Tolerancia / efectos reportados",
